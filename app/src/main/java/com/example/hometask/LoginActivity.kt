@@ -35,7 +35,7 @@ class LoginActivity : AppCompatActivity() {
         val password = edtSenha.text.toString().trim()
 
         val retrofit = Retrofit.Builder()
-            .baseUrl("http://192.168.15.6/")
+            .baseUrl("http://192.168.1.72/")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
 
@@ -95,7 +95,7 @@ class LoginActivity : AppCompatActivity() {
 
     interface ApiService {
 
-        @GET("meu_projeto_api/login.php")
+        @GET("/meu_projeto_api/login.php")
         fun login(
             @Query("usuario") usuario: String,
             @Query("senha") senha: String

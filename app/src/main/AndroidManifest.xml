@@ -14,19 +14,29 @@
         android:theme="@style/Theme.HomeTask"
         android:usesCleartextTraffic="true">
 
+
         <activity
-            android:name=".LoginActivity"
+            android:name=".IncluirProdutoActivity"
             android:exported="true">
-
-
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
         </activity>
+
+        <activity
+            android:name=".ProdutosActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EditarProdutoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
 
         <activity
             android:name=".MainActivity"
