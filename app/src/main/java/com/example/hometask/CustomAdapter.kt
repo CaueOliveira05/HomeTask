@@ -5,64 +5,158 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
-import com.squareup.picasso.Picasso
+import okhttp3.ResponseBody
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class CustomAdapter(private val dataSet: List<Produto>, private val apiService: ApiService) :
-    RecyclerView.Adapter<CustomAdapter.ViewHolder>() {
+class CustomAdapter(
+    private val dataSet: MutableList<Usuario>,
+    private val apiService: ApiService
+) : RecyclerView.Adapter<CustomAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val nome: TextView = view.findViewById(R.id.nomeProduto)
-        val descricao: TextView = view.findViewById(R.id.descricaoProduto)
-        val preco: TextView = view.findViewById(R.id.precoProduto)
-        val imagem: ImageView = view.findViewById(R.id.imagemProduto)
-        val editarButton: Button = view.findViewById(R.id.editarButton)
-        val deletarButton: Button = view.findViewById(R.id.deletarButton)
+
+        val nome: TextView =
+            view.findViewById(R.id.nomeUsuario)
+
+        val email: TextView =
+            view.findViewById(R.id.emailUsuario)
+
+        val senha: TextView =
+            view.findViewById(R.id.senhaUsuario)
+
+        val editarButton: Button =
+            view.findViewById(R.id.editarButton)
+
+        val deletarButton: Button =
+            view.findViewById(R.id.deletarButton)
     }
 
-    override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(viewGroup.context)
-            .inflate(R.layout.item_produto, viewGroup, false)
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ViewHolder {
+
+        val view = LayoutInflater.from(parent.context)
+            .inflate(
+                R.layout.modelo_usuario,
+                parent,
+                false
+            )
+
         return ViewHolder(view)
     }
 
-    override fun onBindViewHolder(viewHolder: ViewHolder, position: Int) {
-        val produto = dataSet[position]
-        viewHolder.nome.text = produto.PRODUTO_NOME
-        viewHolder.descricao.text = produto.PRODUTO_DESC
-        viewHolder.preco.text = "R$ ${produto.PRODUTO_PRECO}"
-        Picasso.get().load(produto.PRODUTO_IMAGEM).into(viewHolder.imagem)
+    override fun onBindViewHolder(
+        holder: ViewHolder,
+        position: Int
+    ) {
 
-        // Passar os dados do produto para a Activity de ediÃƒÂ§ÃƒÂ£o
-        viewHolder.editarButton.setOnClickListener {
-            val intent = Intent(it.context, EditarProdutoActivity::class.java)
-            intent.putExtra("PRODUTO_ID", produto.PRODUTO_ID)
-            intent.putExtra("PRODUTO_NOME", produto.PRODUTO_NOME)
-            intent.putExtra("PRODUTO_DESC", produto.PRODUTO_DESC)
-            intent.putExtra("PRODUTO_PRECO", produto.PRODUTO_PRECO)
-            intent.putExtra("PRODUTO_IMAGEM", produto.PRODUTO_IMAGEM)
+        val produto = dataSet[position]
+
+        holder.nome.text =
+            produto.USUARIO_NOME
+
+        holder.email.text =
+            produto.USUARIO_EMAIL
+
+        // EDITAR
+        holder.editarButton.setOnClickListener {
+
+            val intent = Intent(
+                it.context,
+                EditarUsuarioActivity::class.java
+            )
+
+            intent.putExtra(
+                "USUARIO_ID",
+                produto.USUARIO_ID
+            )
+
+            intent.putExtra(
+                "USUARIO_NOME",
+                produto.USUARIO_NOME
+            )
+
+            intent.putExtra(
+                "USUARIO_EMAIL",
+                produto.USUARIO_EMAIL
+            )
+
+            intent.putExtra(
+                "USUARIO_SENHA",
+                produto.USUARIO_SENHA
+            )
+
             it.context.startActivity(intent)
         }
 
-        // Deletar produto ao clicar no botÃƒÂ£o
-        viewHolder.deletarButton.setOnClickListener {
-            apiService.deletarProduto(produto.PRODUTO_ID).enqueue(object : Callback<Void> {
-                override fun onResponse(call: Call<Void>, response: Response<Void>) {
-                    Toast.makeText(it.context, "Produto deletado com sucesso!", Toast.LENGTH_LONG).show()
+        // DELETAR
+        holder.deletarButton.setOnClickListener {
+
+            apiService.deletarUsuario(
+                produto.USUARIO_ID
+            ).enqueue(object : Callback<ResponseBody> {
+
+                override fun onResponse(
+                    call: Call<ResponseBody>,
+                    response: Response<ResponseBody>
+                ) {
+
+                    val resposta =
+                        response.body()?.string()
+
+                    if (response.isSuccessful) {
+
+                        val posicao =
+                            holder.adapterPosition
+
+                        dataSet.removeAt(posicao)
+
+                        notifyItemRemoved(posicao)
+
+                        notifyItemRangeChanged(
+                            posicao,
+                            dataSet.size
+                        )
+
+                        Toast.makeText(
+                            it.context,
+                            resposta,
+                            Toast.LENGTH_LONG
+                        ).show()
+
+                    } else {
+
+                        Toast.makeText(
+                            it.context,
+                            "Erro ao deletar",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
 
-                override fun onFailure(call: Call<Void>, t: Throwable) {
-                    Toast.makeText(it.context, "Erro ao deletar o produto", Toast.LENGTH_LONG).show()
+                override fun onFailure(
+                    call: Call<ResponseBody>,
+                    t: Throwable
+                ) {
+
+                    Toast.makeText(
+                        it.context,
+                        "Erro: ${t.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             })
         }
     }
 
-    override fun getItemCount() = dataSet.size
+    override fun getItemCount(): Int {
+
+        return dataSet.size
+    }
 }

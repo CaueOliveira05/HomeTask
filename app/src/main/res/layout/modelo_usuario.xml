@@ -19,18 +19,18 @@
         android:paddingStart="8dp">
 
         <TextView
-            android:id="@+id/nomeProduto"
+            android:id="@+id/nomeUsuario"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/descricaoProduto"
+            android:id="@+id/emailUsuario"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
 
         <TextView
-            android:id="@+id/precoProduto"
+            android:id="@+id/senhaUsuario"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
     </LinearLayout>

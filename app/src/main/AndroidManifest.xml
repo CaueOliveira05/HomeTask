@@ -16,7 +16,7 @@
 
 
         <activity
-            android:name=".IncluirProdutoActivity"
+            android:name=".UsuariosActivity"
             android:exported="true">
 
             <intent-filter>
@@ -27,11 +27,11 @@
         </activity>
 
         <activity
-            android:name=".ProdutosActivity"
+            android:name=".IncluirUsuarioActivity"
             android:exported="false" />
 
         <activity
-            android:name=".EditarProdutoActivity"
+            android:name=".EditarUsuarioActivity"
             android:exported="false" />
 
         <activity

@@ -5,40 +5,39 @@ import retrofit2.http.FormUrlEncoded
 import retrofit2.http.Field
 import retrofit2.http.GET
 import retrofit2.http.POST
+import okhttp3.ResponseBody
 
 interface ApiService {
 
-    // MÃƒÂ©todo para obter a lista de produtos
-    @GET("produtos.php")
-    fun getProdutos(): Call<List<Produto>>
+    // para obter a lista de usuarios
+    @GET("usuarios.php")
+    fun getUsuarios(): Call<List<Usuario>>
 
 
-    // MÃƒÂ©todo para incluir um produto
+    // para incluir um usuario
     @FormUrlEncoded
-    @POST("incluir_produto.php")
-    fun incluirProduto(
-        @Field("PRODUTO_NOME") nome: String,
-        @Field("PRODUTO_DESC") descricao: String,
-        @Field("PRODUTO_PRECO") preco: String,
-        @Field("PRODUTO_IMAGEM") imagem: String
-    ): Call<Void>
+    @POST("incluir_usuario.php")
+    fun incluirUsuario(
+        @Field("USUARIO_NOME") nome: String,
+        @Field("USUARIO_EMAIL") email: String,
+        @Field("USUARIO_SENHA") senha: String
+    ): Call<ResponseBody>
 
-    // MÃƒÂ©todo para editar um produto
+    // para editar um usuario
     @FormUrlEncoded
-    @POST("editar_produto.php")
-    fun editarProduto(
-        @Field("PRODUTO_ID") id: Int,
-        @Field("PRODUTO_NOME") nome: String,
-        @Field("PRODUTO_DESC") descricao: String,
-        @Field("PRODUTO_PRECO") preco: String,
-        @Field("PRODUTO_IMAGEM") imagem: String
-    ): Call<Void>
+    @POST("editar_usuario.php")
+    fun editarUsuario(
+        @Field("USUARIO_ID") id: Int,
+        @Field("USUARIO_NOME") nome: String,
+        @Field("USUARIO_EMAIL") email: String,
+        @Field("USUARIO_SENHA") senha: String
+    ): Call<ResponseBody>
 
-    // MÃƒÂ©todo para deletar um produto
+    // para deletar um usuario
     @FormUrlEncoded
-    @POST("deletar_produto.php")
-    fun deletarProduto(
-        @Field("PRODUTO_ID") id: Int
-    ): Call<Void>
+    @POST("deletar_usuario.php")
+    fun deletarUsuario(
+        @Field("USUARIO_ID") id: Int
+    ): Call<ResponseBody>
 
 }
